@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zula Tarzı Giriş Sayfası</title>
+<style>
+  /* Arka plan slider container */
+  #bg-slider {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+  }
+  #bg-slider img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1);
+    transition: opacity 1.5s ease-in-out;
+    animation-duration: 7s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-name: zoomInOut;
+  }
+  #bg-slider img.active {
+    opacity: 1;
+  }
+
+  @keyframes zoomInOut {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  /* Silah efektleri */
+  .weapon {
+    position: fixed;
+    width: 150px;
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 0 5px black);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    z-index: -1;
+  }
+  .weapon1 {
+    bottom: 20px;
+    left: 30px;
+    animation-name: swing1;
+    animation-duration: 6s;
+  }
+  .weapon2 {
+    top: 50px;
+    right: 40px;
+    width: 120px;
+    animation-name: swing2;
+    animation-duration: 8s;
+  }
+  .weapon3 {
+    bottom: 100px;
+    right: 100px;
+    width: 100px;
+    animation-name: swing3;
+    animation-duration: 7s;
+  }
+
+  @keyframes swing1 {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(7deg); }
+  }
+  @keyframes swing2 {
+    0%, 100% { transform: rotate(6deg); }
+    50% { transform: rotate(-8deg); }
+  }
+  @keyframes swing3 {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  /* Sayfa içeriği */
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+  form {
+    position: relative;
+    max-width: 350px;
+    margin: 70px auto;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #000000aa;
+    z-index: 10;
+  }
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #f1c40f;
+  }
+  label {
+    display: block;
+    margin-top: 12px;
+    color: #ddd;
+  }
+  input[type="email"],
+  input[type="text"],
+  input[type="password"],
+  input[type="tel"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #e74c3c;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #c0392b;
+  }
+  .success-message, .error-message {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+  }
+  .success-message {
+    color: #2ecc71;
+  }
+  .error-message {
+    color: #e74c3c;
+  }
+</style>
+</head>
+<body>
+
+<!-- Arka plan slider -->
+<div id="bg-slider">
+  <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1280&q=80" class="active" alt="Oyun 1" />
+  <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1280&q=80" alt="Oyun 2" />
+  <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1280&q=80" alt="Oyun 3" />
+</div>
+
+<!-- Silah efektleri -->
+<img src="https://i.imgur.com/2kQV9x3.png" alt="Silah 1" class="weapon weapon1" />
+<img src="https://i.imgur.com/FxjZrdM.png" alt="Silah 2" class="weapon weapon2" />
+<img src="https://i.imgur.com/bbQKa7M.png" alt="Silah 3" class="weapon weapon3" />
+
+<form id="login-form">
+  <h2>Giriş Yap</h2>
+  <label for="email">E-posta:</label>
+  <input type="email" id="email" name="email" required />
+
+  <label for="username">Kullanıcı Adı:</label>
+  <input type="text" id="username" name="username" required />
+
+  <label for="password">Şifre:</label>
+  <input type="password" id="password" name="password" required />
+
+  <label for="phone">Telefon Numarası:</label>
+  <input type="tel" id="phone" name="phone" required pattern="[0-9]{10,15}" placeholder="Örn: 05551234567" />
+
+  <button type="submit">Gönder</button>
+
+  <div class="success-message" id="success-message" style="display:none;">
+    Form başarıyla gönderildi!
+  </div>
+  <div class="error-message" id="error-message" style="display:none;">
+    Form gönderilirken hata oluştu.
+  </div>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  // EmailJS'i başlat (kendi USER_ID'n ile değiştir)
+  emailjs.init("YsCf76iY7Z7oNYuyb");
+
+  const form = document.getElementById('login-form');
+  const successMessage = document.getElementById('success-message');
+  const errorMessage = document.getElementById('error-message');
+
+  form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    emailjs.sendForm('service_m5w9sxk', 'template_1234567890abcdef', this)
+      .then(() => {
+        successMessage.style.display = 'block';
+        errorMessage.style.display = 'none';
+        form.reset();
+      }, (error) => {
+        successMessage.style.display = 'none';
+        errorMessage.style.display = 'block';
+        console.error('FAILED...', error);
+      });
+  });
+
+  // Arka plan slider fonksiyonu
+  const slides = document.querySelectorAll('#bg-slider img');
+  let currentIndex = 0;
+
+  setInterval(() => {
+    slides[currentIndex].classList.remove('active');
+    currentIndex = (currentIndex + 1) % slides.length;
+    slides[currentIndex].classList.add('active');
+  }, 7000);
+</script>
+
+</body>
+</html>
